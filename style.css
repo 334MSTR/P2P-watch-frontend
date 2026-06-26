@@ -1,0 +1,308 @@
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: #0d0f14;
+color: #e2e5f0;
+font-family: ‘Inter’, sans-serif;
+min-height: 100vh;
+padding: 24px 16px 48px;
+}
+
+/* ── Header ── */
+header {
+display: flex;
+align-items: baseline;
+gap: 12px;
+margin-bottom: 32px;
+}
+.logo {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 13px;
+font-weight: 600;
+color: #4d7cfe;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+header h1 {
+font-size: 13px;
+font-weight: 500;
+color: #7a7f96;
+}
+.pulse-dot {
+width: 7px; height: 7px;
+border-radius: 50%;
+background: #3a3f52;
+margin-left: auto;
+flex-shrink: 0;
+}
+.pulse-dot.live {
+background: #22c97a;
+animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+0%,100% { opacity:1; }
+50% { opacity: 0.3; }
+}
+
+/* ── Live price cards ── */
+.prices {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 28px;
+}
+.price-card {
+background: #151820;
+border: 1px solid #232735;
+border-radius: 10px;
+padding: 20px 18px;
+position: relative;
+overflow: hidden;
+}
+.price-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+}
+.price-card.buy::before  { background: #22c97a; }
+.price-card.sell::before { background: #ff5c5c; }
+
+.card-label {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: #7a7f96;
+margin-bottom: 10px;
+}
+.price-card.buy  .card-label { color: #22c97a; }
+.price-card.sell .card-label { color: #ff5c5c; }
+
+.price-value {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 28px;
+font-weight: 600;
+line-height: 1;
+color: #e2e5f0;
+}
+.price-value .currency {
+font-size: 13px;
+font-weight: 400;
+color: var(–dim);
+margin-left: 4px;
+}
+.price-meta {
+font-size: 11px;
+color: #7a7f96;
+margin-top: 8px;
+font-family: ‘IBM Plex Mono’, monospace;
+}
+.price-flash {
+transition: color 0.3s ease;
+}
+.price-flash.up   { color: #22c97a !important; }
+.price-flash.down { color: #ff5c5c !important; }
+
+/* ── Alert config ── */
+.section-label {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #7a7f96;
+margin-bottom: 12px;
+}
+
+.alert-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 28px;
+}
+.alert-block {
+background: #151820;
+border: 1px solid #232735;
+border-radius: 10px;
+padding: 16px;
+}
+.alert-block label {
+display: block;
+font-size: 11px;
+color: #7a7f96;
+margin-bottom: 8px;
+font-weight: 500;
+}
+.alert-row {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.alert-row input[type=“number”] {
+flex: 1;
+background: #0d0f14;
+border: 1px solid #3a3f52;
+border-radius: 6px;
+padding: 9px 10px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 14px;
+font-weight: 600;
+color: #e2e5f0;
+outline: none;
+width: 100%;
+transition: border-color 0.2s;
+}
+.alert-row input[type=“number”]:focus {
+border-color: #4d7cfe;
+}
+.alert-row input[type=“number”]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+.toggle-btn {
+width: 36px; height: 36px;
+border-radius: 6px;
+border: 1px solid #3a3f52;
+background: transparent;
+cursor: pointer;
+font-size: 16px;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+transition: background 0.2s, border-color 0.2s;
+color: #7a7f96;
+}
+.toggle-btn.active-buy  { background: rgba(34,201,122,0.12); border-color: #22c97a;  color: #22c97a; }
+.toggle-btn.active-sell { background: rgba(255,92,92,0.12);  border-color: #ff5c5c; color: #ff5c5c; }
+
+/* ── Controls ── */
+.controls {
+display: flex;
+gap: 10px;
+margin-bottom: 28px;
+}
+.btn {
+flex: 1;
+padding: 12px;
+border-radius: 8px;
+border: none;
+font-family: ‘Inter’, sans-serif;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+transition: opacity 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+background: #4d7cfe;
+color: #fff;
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-secondary {
+background: #151820;
+color: #e2e5f0;
+border: 1px solid #232735;
+}
+
+/* ── Status bar ── */
+.status-bar {
+background: #151820;
+border: 1px solid #232735;
+border-radius: 8px;
+padding: 10px 14px;
+font-size: 12px;
+color: #7a7f96;
+font-family: ‘IBM Plex Mono’, monospace;
+margin-bottom: 20px;
+min-height: 38px;
+}
+.status-bar .ok  { color: #22c97a; }
+.status-bar .err { color: #ff5c5c; }
+.status-bar .warn { color: #f5a623; }
+
+/* ── History log ── */
+.log-wrap {
+background: #151820;
+border: 1px solid #232735;
+border-radius: 10px;
+overflow: hidden;
+}
+.log-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px 14px;
+border-bottom: 1px solid #232735;
+}
+.log-header span { font-size: 11px; font-weight: 600; color: #7a7f96; letter-spacing: 0.08em; text-transform: uppercase; }
+.log-clear { font-size: 11px; color: #3a3f52; background: none; border: none; cursor: pointer; font-family: ‘Inter’, sans-serif; }
+.log-clear:hover { color: #7a7f96; }
+
+.log-list {
+max-height: 220px;
+overflow-y: auto;
+padding: 6px 0;
+}
+.log-list::-webkit-scrollbar { width: 4px; }
+.log-list::-webkit-scrollbar-thumb { background: #3a3f52; border-radius: 2px; }
+
+.log-item {
+display: flex;
+align-items: baseline;
+gap: 10px;
+padding: 7px 14px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 11px;
+border-bottom: 1px solid #232735;
+}
+.log-item:last-child { border-bottom: none; }
+.log-time { color: #3a3f52; flex-shrink: 0; }
+.log-msg  { color: 7a7f96; }
+.log-msg.alert-msg { color: #f5a623; }
+.log-empty { padding: 20px 14px; font-size: 12px; color: #3a3f52; font-family: ‘IBM Plex Mono’, monospace; }
+
+/* ── Interval selector ── */
+.interval-row {
+display: flex;
+gap: 8px;
+margin-bottom: 20px;
+flex-wrap: wrap;
+}
+.interval-btn {
+padding: 6px 14px;
+border-radius: 20px;
+border: 1px solid #232735;
+background: transparent;
+font-size: 11px;
+font-weight: 600;
+color: 7a7f96;
+cursor: pointer;
+font-family: ‘Inter’, sans-serif;
+transition: all 0.15s;
+}
+.interval-btn.active {
+background: #4d7cfe;
+border-color: #4d7cfe;
+color: #fff;
+}
+
+/* ── Alert banner ── */
+.alert-banner {
+position: fixed;
+top: 16px; left: 50%; transform: translateX(-50%);
+background: #f5a623;
+color: #000;
+font-size: 13px;
+font-weight: 600;
+padding: 10px 20px;
+border-radius: 8px;
+z-index: 999;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s;
+white-space: nowrap;
+}
+.alert-banner.show { opacity: 1; }
+
+/* refresh spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinning { display: inline-block; animation: spin 0.8s linear infinite; }

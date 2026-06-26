@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P2P Watch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--Header -->
+
+    <header>
+      <span class="logo">P2P Watch</span>
+      <div class="pulseDot" id="liveDot"></div>
+    </header>
+
+    <!--Live price cards-->
+
+    <div class="prices">
+      <div class="price-card buy">
+        <div class="card-label">Best Buy</div>
+        <div class="price-value" id="buyPrice">
+          --<span class="currency">KES</span>
+        </div>
+        <div class="price-meta" id="buyMeta">lowest ask</div>
+      </div>
+      <div class="price-card sell">
+        <div class="card-label">Best Sell</div>
+        <div class="price-value" id="sellPrice">
+          --<span class="currency">KES</span>
+        </div>
+        <div class="price-meta" id="sellMeta">highest bid</div>
+      </div>
+    </div>
+
+    <!--Alert thresholds-->
+
+    <div class="section-label">Price alerts</div>
+    <div class="alert-grid">
+      <div class="alert-block">
+        <label>Alert when Buy price drops below</label>
+        <div class="alert-row">
+          <input
+            type="number"
+            id="buyAlertInput"
+            placeholder="e.g.128"
+            step="0.1"
+          />
+          <button class="toggle-btn" id="buyAlertToggle" title="Enable alert">
+            🔔
+          </button>
+        </div>
+      </div>
+      <div class="alert-block">
+        <label>Alert when Sell price drops below</label>
+        <div class="alert-row">
+          <input
+            type="number"
+            id="sellAlertInput"
+            placeholder="e.g.135"
+            step="0.1"
+          />
+          <button class="toggle-btn" id="sellAlertToggle" title="Enable alert">
+            🔔
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--Status bar-->
+
+    <div class="status-bar" id="statusBar">Connecting to backend...</div>
+
+    <!--Activity log-->
+
+    <div class="log-wrap">
+      <div class="log-header">
+        <span>Activity log</span>
+        <button class="log-clear" id="clearLog">Clear</button>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="log-empty" id="logEmpty">No activity yet</div>
+      </div>
+    </div>
+
+    <!--Alert banner-->
+
+    <div class="alert-banner" id="alertBanner"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

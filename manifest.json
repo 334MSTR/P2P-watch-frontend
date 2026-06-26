@@ -1,0 +1,8 @@
+{
+    "name": "P2P Watch",
+    "short_name": "P2P",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0d0f14",
+    "theme_color": "#4d7cfe"
+}
